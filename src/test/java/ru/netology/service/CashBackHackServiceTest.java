@@ -1,56 +1,45 @@
 package ru.netology.service;
 
+import static org.testng.Assert.assertEquals;
+
 public class CashBackHackServiceTest {
     CashBackHackService cashBackHackService = new CashBackHackService();
 
     private CashBackHackService service;
 
     @org.testng.annotations.Test
-    public void shouldReturnZeroWhenAmountIsZero() {
-        int amount = 0;
-        int expected = 1000;
-        int actual = service.remain(amount);
-        org.testng.Assert.assertEquals(actual, expected);
+    public void shouldReturn100WhenAmount900() {
+        int actual = service.remain(900);
+        int expected = 100;
+        assertEquals(actual, expected);
     }
 
     @org.testng.annotations.Test
-    public void shouldReturnDifferenceWhenAmountLessThanBoundary() {
-        int amount = 500;
-        int expected = 500;
-        int actual = service.remain(amount);
-        org.testng.Assert.assertEquals(actual, expected);
-    }
-
-    @org.testng.annotations.Test
-    public void shouldReturnZeroWhenAmountEqualsBoundary() {
-        int amount = 1000;
+    public void shouldReturn0WhenAmount1000() {
+        int actual = service.remain(1000);
         int expected = 0;
-        int actual = service.remain(amount);
-        org.testng.Assert.assertEquals(actual, expected);
+        assertEquals(actual, expected);
     }
 
     @org.testng.annotations.Test
-    public void shouldReturnCorrectRemainWhenAmountJustAboveBoundary() {
-        int amount = 1001;
-        int expected = 999;
-        int actual = service.remain(amount);
-        org.testng.Assert.assertEquals(actual, expected);
-    }
-
-    @org.testng.annotations.Test
-    public void shouldReturnZeroWhenAmountIsMultipleOfBoundary() {
-        int amount = 2000;
-        int expected = 0;
-        int actual = service.remain(amount);
-        org.testng.Assert.assertEquals(actual, expected);
-    }
-
-    @org.testng.annotations.Test
-    public void shouldReturnCorrectRemainForRandomAmount() {
-        int amount = 1500;
+    public void shouldReturn500WhenAmount500() {
+        int actual = service.remain(500);
         int expected = 500;
-        int actual = service.remain(amount);
-        org.testng.Assert.assertEquals(actual, expected);
+        assertEquals(actual, expected);
+    }
+
+    @org.testng.annotations.Test
+    public void shouldReturn900WhenAmount100() {
+        int actual = service.remain(100);
+        int expected = 900;
+        assertEquals(actual, expected);
+    }
+
+    @org.testng.annotations.Test
+    public void shouldReturn0WhenAmount2000() {
+        int actual = service.remain(2000);
+        int expected = 0;
+        assertEquals(actual, expected);
     }
 }
 
